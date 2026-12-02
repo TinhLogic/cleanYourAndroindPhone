@@ -1,0 +1,112 @@
+{
+  "protected_exact": [
+    "android",
+    "com.android.systemui",
+    "com.android.settings",
+    "com.android.phone",
+    "com.android.server.telecom",
+    "com.android.providers.settings",
+    "com.android.providers.telephony",
+    "com.android.providers.contacts",
+    "com.android.providers.media",
+    "com.android.inputmethod.latin",
+    "com.android.packageinstaller",
+    "com.google.android.packageinstaller",
+    "com.android.webview",
+    "com.google.android.webview",
+    "com.sonyericsson.android.camera",
+    "com.sonymobile.cameracommon",
+    "com.sonymobile.imageprocessor.permission",
+    "com.sonymobile.display.color",
+    "com.sonymobile.intelligent.backlight",
+    "com.sonymobile.drmdialogs"
+  ],
+  "protected_prefixes": [
+    "com.qualcomm.",
+    "org.codeaurora.",
+    "com.quicinc.",
+    "android.autoinstalls."
+  ],
+  "launcher_packages": [
+    "com.sonymobile.home",
+    "com.sonymobile.launcher",
+    "com.nttdocomo.android.dhome",
+    "com.kddi.android.auhome",
+    "jp.softbank.mb.home"
+  ],
+  "known_packages": {
+    "com.sonymobile.sidesense": {
+      "category": "ui_clutter",
+      "description": "Thanh cảm biến cạnh bên Side sense của Sony (dễ chạm nhầm).",
+      "recommended_action": "disable"
+    },
+    "com.sonymobile.retaildemo": {
+      "category": "sony_bloat",
+      "description": "Chế độ trưng bày cửa hàng của Sony.",
+      "recommended_action": "disable"
+    },
+    "com.sonymobile.lifelog": {
+      "category": "sony_bloat",
+      "description": "Ứng dụng theo dõi hoạt động cũ Sony Lifelog.",
+      "recommended_action": "disable"
+    },
+    "com.sonymobile.xperiaweather": {
+      "category": "ui_clutter",
+      "description": "Widget và ứng dụng thời tiết mặc định của Xperia.",
+      "recommended_action": "disable"
+    },
+    "com.google.android.projection.gearhead": {
+      "category": "google_optional",
+      "description": "Google Android Auto (tắt nếu không kết nối màn hình ô tô).",
+      "recommended_action": "disable"
+    },
+    "com.google.android.videos": {
+      "category": "google_optional",
+      "description": "Google Play Phim & TV.",
+      "recommended_action": "disable"
+    },
+    "com.google.android.music": {
+      "category": "google_optional",
+      "description": "Google Play Music cũ.",
+      "recommended_action": "disable"
+    }
+  },
+  "prefix_rules": [
+    {
+      "prefix": "com.sonymobile.themes",
+      "category": "ui_clutter",
+      "description": "Bộ giao diện/theme cài sẵn của Sony.",
+      "recommended_action": "disable"
+    },
+    {
+      "prefix": "com.nttdocomo.",
+      "category": "carrier_oem",
+      "description": "Ứng dụng/dịch vụ nhà mạng Docomo Nhật Bản.",
+      "recommended_action": "uninstall_user0"
+    },
+    {
+      "prefix": "com.kddi.",
+      "category": "carrier_oem",
+      "description": "Ứng dụng/dịch vụ nhà mạng Au KDDI Nhật Bản.",
+      "recommended_action": "uninstall_user0"
+    },
+    {
+      "prefix": "jp.softbank.",
+      "category": "carrier_oem",
+      "description": "Ứng dụng/dịch vụ nhà mạng SoftBank Nhật Bản.",
+      "recommended_action": "uninstall_user0"
+    },
+    {
+      "prefix": "com.sonymobile.",
+      "category": "sony_bloat",
+      "description": "Gói tiện ích/dịch vụ mở rộng của Sony.",
+      "recommended_action": "disable"
+    },
+    {
+      "prefix": "com.sonyericsson.",
+      "category": "sony_bloat",
+      "description": "Gói hệ thống kế thừa từ Sony Ericsson.",
+      "recommended_action": "disable"
+    }
+  ]
+}

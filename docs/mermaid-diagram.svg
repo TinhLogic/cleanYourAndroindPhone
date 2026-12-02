@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916.894 712.1" width="916.894" height="712.1" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="U" data-to="AGY" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Hội thoại, xác nhận, xử lý sự cố" points="385.45849999999996,76.9 385.45849999999996,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="AGY" data-to="CLI" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="1. probe" points="385.45849999999996,247 385.45849999999996,363.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CLI" data-to="ADV" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="385.45849999999996,417.1 385.45849999999996,435.1 136.9275,435.1 136.9275,453.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CLI" data-to="ADB" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="385.45849999999996,417.1 385.45849999999996,435.1 385.4585,435.1 385.4585,453.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ADB" data-to="DEV" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="adb shell / su -c" points="385.4585,506.90000000000003 385.45849999999996,635.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="CLI" data-to="DATA" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="385.45849999999996,417.1 385.45849999999996,435.1 706.978,435.1 706.978,453.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<g class="edge-label" data-from="U" data-to="AGY" data-label="Hội thoại, xác nhận, xử lý sự cố">
+  <rect x="305.95849999999996" y="119.9" width="158.42800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="385.17249999999996" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Hội thoại, xác nhận, xử lý sự cố</text>
+</g>
+<g class="edge-label" data-from="AGY" data-to="CLI" data-label="1. probe">
+  <rect x="358.95849999999996" y="290" width="52.696000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="385.30649999999997" y="305.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">1. probe</text>
+</g>
+<g class="edge-label" data-from="ADB" data-to="DEV" data-label="adb shell / su -c">
+  <rect x="340.9585" y="561.9000000000001" width="88.93000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="385.42350000000005" y="577.0500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">adb shell / su -c</text>
+</g>
+<g class="node" data-id="U" data-label="User trong Antigravity Chat" data-shape="rectangle">
+  <rect x="285.567" y="40" width="199.78299999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.45849999999996" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">User trong Antigravity Chat</text>
+</g>
+<g class="node" data-id="AGY" data-label="Antigravity Agent
+(GEMINI.md + .agents/skills/clean-android-device)" data-shape="rectangle">
+  <rect x="219.618" y="193.2" width="331.681" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.45849999999996" y="220.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="385.45849999999996" dy="-3.9000000000000012">Antigravity Agent</tspan><tspan x="385.45849999999996" dy="16.900000000000002">(GEMINI.md + .agents/skills/clean-android-device)</tspan></text>
+</g>
+<g class="node" data-id="CLI" data-label="Python CLI (src/cli.py)
+JSON Output + Hard Guardrails" data-shape="rectangle">
+  <rect x="273.3405" y="363.3" width="224.23599999999993" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.45849999999996" y="390.2" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="385.45849999999996" dy="-3.9000000000000012">Python CLI (src/cli.py)</tspan><tspan x="385.45849999999996" dy="16.900000000000002">JSON Output + Hard Guardrails</tspan></text>
+</g>
+<g class="node" data-id="ADV" data-label="Device &amp; Advisory Engine
+(src/device_advisor.py)" data-shape="rectangle">
+  <rect x="40" y="453.1" width="193.855" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="136.9275" y="480" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="136.9275" dy="-3.9000000000000012">Device &amp; Advisory Engine</tspan><tspan x="136.9275" dy="16.900000000000002">(src/device_advisor.py)</tspan></text>
+</g>
+<g class="node" data-id="ADB" data-label="ADB Service (src/adb_service.py)
+Multi-device -s, Root Probe, Profiler" data-shape="rectangle">
+  <rect x="261.855" y="453.1" width="247.20699999999997" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.4585" y="480" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="385.4585" dy="-3.9000000000000012">ADB Service (src/adb_service.py)</tspan><tspan x="385.4585" dy="16.900000000000002">Multi-device -s, Root Probe, Profiler</tspan></text>
+</g>
+<g class="node" data-id="DEV" data-label="Android Device (USB Debugging)" data-shape="rectangle">
+  <rect x="267.783" y="635.2" width="235.35099999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="385.45849999999996" y="653.6500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Android Device (USB Debugging)</text>
+</g>
+<g class="node" data-id="DATA" data-label="rules/packages_rules.json
+data/latest_inventory.json · logs/audit_history.json" data-shape="rectangle">
+  <rect x="537.062" y="453.1" width="339.83199999999994" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="706.978" y="480" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="706.978" dy="-3.9000000000000012">rules/packages_rules.json</tspan><tspan x="706.978" dy="16.900000000000002">data/latest_inventory.json · logs/audit_history.json</tspan></text>
+</g>
+</svg>
