@@ -1,4 +1,4 @@
-"""Zero-dependency CLI entrypoint outputting structured JSON for Antigravity chat workflows."""
+"""Zero-dependency CLI entrypoint outputting structured JSON for AI Chat-First workflows."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from src.adb_service import AdbDeviceError, AdbDeviceService, AdbNotFoundError
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="clean-android",
-        description="CLI điều phối ADB (Root & Non-Root) xuất JSON cho Antigravity.",
+        description="CLI điều phối ADB (Root & Non-Root) xuất JSON theo kiến trúc AI Chat-First.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -47,7 +47,8 @@ def build_parser() -> argparse.ArgumentParser:
     ui_p.add_argument("--serial", default=None, help="ADB serial.")
 
     hist_p = sub.add_parser("history", help="Xem lịch sử thao tác để kiểm tra hoặc khôi phục.")
-    hist_p.add_argument("--limit", type=int, default=20, help="Số bản ghi gần nhất.")
+    hist_p.add_argument("--limit", type=int, default=None, help="Số bản ghi gần nhất (mặc định trả về toàn bộ).")
+    hist_p.add_argument("--serial", default=None, help="Lọc lịch sử theo ADB serial của thiết bị.")
 
     rb_p = sub.add_parser("rollback", help="Khôi phục các gói đã khóa/gỡ gần nhất hoặc theo danh sách.")
     rb_p.add_argument("--last", type=int, default=1, help="Số gói thành công gần nhất cần khôi phục.")
@@ -92,7 +93,7 @@ def dispatch(args: argparse.Namespace, service: AdbDeviceService) -> dict[str, A
         return {"animation_scales": service.set_animation_scales(scale=args.scale, serial=args.serial)}
 
     if args.command == "history":
-        return {"history": service.get_audit_history(limit=args.limit)}
+        return {"history": service.get_audit_history(limit=args.limit, serial=args.serial)}
 
     if args.command == "rollback":
         dry_run = not args.apply

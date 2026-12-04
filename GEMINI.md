@@ -1,7 +1,7 @@
 # Project Context: cleanYourAndroidPhone
 
-## Architecture & Workflow (Antigravity Chat-First)
-- **Control Plane:** Antigravity Chat + `.agents/skills/clean-android-device/SKILL.md`.
+## Architecture & Workflow (AI Chat-First)
+- **Control Plane:** Any AI Chat Client + `.agents/skills/clean-android-device/SKILL.md`.
 - **Execution Engine:** Zero-dependency Python 3.10+ CLI (`python3 -m src.cli ...`) outputting structured JSON.
 - **Target Scope:** Built primarily for **Sony Xperia XZ2 (Stock ROM, Android 9/10, rooted via `su` without Magisk)**, and generalized via `probe` + `device_advisor` to safely adapt to **any Android phone** (rooted or non-root) connected over USB Debugging.
 

@@ -125,3 +125,14 @@ def test_cli_returns_nonzero_json_error_when_adb_missing(capsys: pytest.CaptureF
     err = json.loads(capsys.readouterr().err)
     assert err["error"] == "AdbNotFoundError"
     assert "adb missing" in err["detail"]
+
+
+def test_cli_history_defaults_to_unlimited_and_supports_serial(capsys: pytest.CaptureFixture[str]) -> None:
+    mock_svc = MagicMock()
+    mock_svc.get_audit_history.return_value = [{"serial": "SER1", "package_name": "com.example.app"}]
+
+    exit_code = cli.main(["history", "--serial", "SER1"], service=mock_svc)
+    assert exit_code == 0
+    mock_svc.get_audit_history.assert_called_once_with(limit=None, serial="SER1")
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["history"][0]["serial"] == "SER1"

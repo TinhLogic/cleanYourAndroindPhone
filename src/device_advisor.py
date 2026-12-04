@@ -208,7 +208,7 @@ def _append_profile_advisories(
                     "nhiều gói đặc thù của hãng khác sẽ rơi vào nhóm other_system."
                 ),
                 tradeoff=(
-                    "Hãy chạy scan để Antigravity phân tích các gói other_system và bổ sung mô tả "
+                    "Hãy chạy scan để AI Agent phân tích các gói other_system và bổ sung mô tả "
                     "vào rules/packages_rules.json trước khi dọn hàng loạt."
                 ),
             )

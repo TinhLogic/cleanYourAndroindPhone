@@ -23,7 +23,6 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT_DIR / "rules" / "packages_rules.json"
 DATA_DIR = ROOT_DIR / "data"
 LOG_DIR = ROOT_DIR / "logs"
-AUDIT_LOG_PATH = LOG_DIR / "audit_history.json"
 PACKAGE_NAME_PATTERN = re.compile(r"^[a-zA-Z0-9_]+(\.[a-zA-Z0-9_]+)+$")
 SERIAL_PATTERN = re.compile(r"^[a-zA-Z0-9._:-]+$")
 
@@ -80,9 +79,14 @@ class AdbDeviceService:
         self.rules_path = rules_path or RULES_PATH
         self.data_dir = data_dir or DATA_DIR
         self.log_dir = log_dir or LOG_DIR
-        self.audit_log_path = self.log_dir / "audit_history.json"
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.log_dir.mkdir(parents=True, exist_ok=True)
+
+    def _get_audit_log_path(self, serial: str) -> Path:
+        """Return the per-device audit history JSON path (`audit_history_{serial}.json`)."""
+        self._validate_serial(serial)
+        safe_serial = serial.replace(":", "_")
+        return self.log_dir / f"audit_history_{safe_serial}.json"
 
     def _load_rules(self) -> dict[str, Any]:
         return json.loads(self.rules_path.read_text(encoding="utf-8"))
@@ -461,7 +465,7 @@ class AdbDeviceService:
         return {
             "category": "other_system",
             "category_label": CATEGORY_LABELS["other_system"],
-            "description": "Chưa có mô tả trong rules (Antigravity có thể phân tích gói này).",
+            "description": "Chưa có mô tả trong rules (AI Agent có thể phân tích gói này).",
             "recommended_action": "disable" if mode == "root_direct" else "uninstall_user0",
             "locked": False,
             "lock_reason": "",
@@ -740,20 +744,54 @@ class AdbDeviceService:
             self._run_shell(f"settings put global {key} {scale}", serial=target_serial, rooted=rooted)
         return self.get_animation_scales(serial=target_serial)
 
+    def _read_audit_file(self, path: Path) -> list[dict[str, Any]]:
+        if not path.exists():
+            return []
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+
     def _append_audit_log(self, entry: dict[str, Any]) -> None:
-        history = self.get_audit_history()
+        serial = str(entry.get("serial", "")).strip()
+        if not serial:
+            raise ValueError("Audit log entry requires a non-empty device serial.")
+        log_path = self._get_audit_log_path(serial)
+        history = self._read_audit_file(log_path)
         history.insert(0, entry)
-        self.audit_log_path.write_text(
-            json.dumps(history[:500], indent=2, ensure_ascii=False),
+        log_path.write_text(
+            json.dumps(history, indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
 
-    def get_audit_history(self, limit: int = 100) -> list[dict[str, Any]]:
-        """Read recent package action history entries."""
-        if not self.audit_log_path.exists():
-            return []
-        entries = json.loads(self.audit_log_path.read_text(encoding="utf-8"))
-        return entries[:limit]
+    def get_audit_history(
+        self,
+        limit: int | None = None,
+        serial: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Read package action history entries without artificial record limits."""
+        if limit is not None and limit < 1:
+            raise ValueError("limit must be >= 1")
+
+        entries: list[dict[str, Any]] = []
+        legacy_path = self.log_dir / "audit_history.json"
+
+        if serial is not None:
+            entries.extend(self._read_audit_file(self._get_audit_log_path(serial)))
+            if legacy_path.exists():
+                entries.extend(
+                    item
+                    for item in self._read_audit_file(legacy_path)
+                    if item.get("serial") == serial
+                )
+        else:
+            for path in sorted(self.log_dir.glob("audit_history_*.json")):
+                entries.extend(self._read_audit_file(path))
+            if legacy_path.exists():
+                entries.extend(self._read_audit_file(legacy_path))
+
+        entries.sort(key=lambda item: str(item.get("timestamp", "")), reverse=True)
+        if limit is not None:
+            return entries[:limit]
+        return entries
 
     def rollback_last(
         self,
@@ -768,7 +806,12 @@ class AdbDeviceService:
         else:
             if count < 1:
                 raise ValueError("count must be >= 1")
-            history = self.get_audit_history(limit=500)
+            history_serial = serial
+            if history_serial is None:
+                device, conn_state = self._resolve_target_device(None)
+                if conn_state == "device" and device is not None:
+                    history_serial = device.serial
+            history = self.get_audit_history(serial=history_serial)
             target_pkgs = []
             seen: set[str] = set()
             for entry in history:
@@ -776,7 +819,7 @@ class AdbDeviceService:
                     continue
                 if entry.get("action") not in {"disable", "disable_user0", "uninstall_user0"}:
                     continue
-                if serial and entry.get("serial") != serial:
+                if history_serial and entry.get("serial") != history_serial:
                     continue
                 pkg = entry.get("package_name", "")
                 if pkg and pkg not in seen:

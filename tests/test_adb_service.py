@@ -243,7 +243,7 @@ def test_execute_action_guardrails_and_rollback(monkeypatch: pytest.MonkeyPatch,
     assert applied[0]["status"] == "success"
     assert any("pm disable com.sonymobile.sidesense" in c for c in executed_cmds)
 
-    history = json.loads((tmp_path / "logs" / "audit_history.json").read_text(encoding="utf-8"))
+    history = json.loads((tmp_path / "logs" / "audit_history_SER1.json").read_text(encoding="utf-8"))
     assert len(history) == 1
     assert history[0]["package_name"] == "com.sonymobile.sidesense"
 
@@ -287,3 +287,49 @@ def test_adb_error_raises_on_nonzero_exit(monkeypatch: pytest.MonkeyPatch, tmp_p
     svc = AdbDeviceService(rules_path=RULES_PATH, data_dir=tmp_path / "data", log_dir=tmp_path / "logs")
     with pytest.raises(AdbDeviceError, match="daemon failure"):
         svc.list_devices()
+
+
+def test_audit_history_per_serial_and_unlimited_records(tmp_path: Path) -> None:
+    svc = AdbDeviceService(rules_path=RULES_PATH, data_dir=tmp_path / "data", log_dir=tmp_path / "logs")
+
+    # Write 550 records (> previous 100/500 caps) for SER1 and 2 records for TCP serial
+    for idx in range(550):
+        svc._append_audit_log(
+            {
+                "timestamp": f"2026-12-04T11:00:{idx:04d}+00:00",
+                "serial": "SER1",
+                "mode": "non_root_user0",
+                "package_name": f"com.example.pkg{idx}",
+                "action": "uninstall_user0",
+                "status": "success",
+                "detail": "Success",
+            }
+        )
+    svc._append_audit_log(
+        {
+            "timestamp": "2026-12-04T12:00:01+00:00",
+            "serial": "192.168.1.10:5555",
+            "mode": "non_root_user0",
+            "package_name": "com.example.wifi",
+            "action": "uninstall_user0",
+            "status": "success",
+            "detail": "Success",
+        }
+    )
+
+    ser1_file = tmp_path / "logs" / "audit_history_SER1.json"
+    wifi_file = tmp_path / "logs" / "audit_history_192.168.1.10_5555.json"
+    assert ser1_file.exists()
+    assert wifi_file.exists()
+
+    ser1_history = svc.get_audit_history(serial="SER1")
+    assert len(ser1_history) == 550
+    assert ser1_history[0]["package_name"] == "com.example.pkg549"
+    assert ser1_history[-1]["package_name"] == "com.example.pkg0"
+
+    all_history = svc.get_audit_history()
+    assert len(all_history) == 551
+    assert all_history[0]["serial"] == "192.168.1.10:5555"
+
+    limited = svc.get_audit_history(limit=5, serial="SER1")
+    assert len(limited) == 5

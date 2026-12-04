@@ -6,7 +6,7 @@ description: >-
   packages on an Android phone connected via USB Debugging (ADB) in this project.
 ---
 
-# Clean Android Device Runbook (Antigravity Chat-First)
+# Clean Android Device Runbook (AI Chat-First)
 
 Use the Python CLI (`python3 -m src.cli`) to inspect the connected phone, explain trade-offs clearly, classify unknown packages, run safe dry-runs, and recover from issues.
 
@@ -54,7 +54,7 @@ Use the Python CLI (`python3 -m src.cli`) to inspect the connected phone, explai
    ```bash
    python3 -m src.cli ui-scale --scale 0.5
    ```
-3. Verify the outcome in the JSON results (`status: "success"`) and audit log (`logs/audit_history.json`).
+3. Verify the outcome in the JSON results (`status: "success"`) and audit log (`logs/audit_history_{serial}.json`).
 
 ## Step 5: Troubleshooting & Rollback
 - If `su -c` fails due to a specific root binary syntax difference, inspect the exact stderr in the CLI JSON output before adjusting command invocation.
